@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Feedback Link Generator</title>
+<style>
+    body {
+        font-family: "Inter", Arial, sans-serif;
+        background: #87CEEB;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+    }
+
+    .container {
+        background: #ffffffcc;
+        backdrop-filter: blur(8px);
+        padding: 30px;
+        width: 380px;
+        border-radius: 18px;
+        box-shadow: 0px 8px 20px rgba(0,0,0,0.1);
+        animation: fadeIn 0.4s ease-out;
+        text-align: center;
+    }
+
+    @keyframes fadeIn {
+        from {opacity: 0; transform: translateY(10px);}
+        to {opacity: 1; transform: translateY(0);}
+    }
+
+    h2 {
+        margin-top: 0;
+        font-size: 22px;
+        color: #333;
+        font-weight: 600;
+    }
+
+    label {
+        font-weight: 600;
+        color: #555;
+        display: block;
+        margin-top: 12px;
+    }
+
+    input {
+        width: 100%;
+        padding: 12px;
+        margin-top: 6px;
+        border: 1px solid #ccc;
+        border-radius: 10px;
+        font-size: 14px;
+        outline: none;
+        transition: all 0.2s ease;
+    }
+
+    input:focus {
+        border-color: #5b8dfc;
+        box-shadow: 0 0 4px rgba(91, 141, 252, 0.4);
+    }
+
+    .generatedLink {
+        display: block;
+        margin-top: 12px;
+        padding: 12px;
+        background: #f7fbff;
+        border-radius: 10px;
+        word-break: break-all;
+        color: #1a73e8;
+        font-weight: 600;
+        text-decoration: none;
+        transition: all 0.2s ease;
+    }
+
+    .generatedLink:hover {
+        text-decoration: underline;
+    }
+
+    button {
+        width: 100%;
+        padding: 12px;
+        margin-top: 16px;
+        border: none;
+        border-radius: 10px;
+        background: #5b8dfc;
+        color: white;
+        font-size: 15px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.25s ease;
+    }
+
+    button:hover {
+        background: #4a7aeb;
+    }
+
+    .footer {
+        margin-top: 10px;
+        text-align: center;
+        font-size: 12px;
+        color: #555;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Feedback Link Generator</h2>
+
+    <label>Enter SD Number</label>
+    <input type="text" id="sdInput" placeholder="Example: SD30995214" oninput="generateLink()">
+
+    <label>Generated Link</label>
+    <a id="generatedLink" class="generatedLink" href="#" target="_blank">Your link will appear here</a>
+
+    <button onclick="copyLink()">Copy Link</button>
+
+    <div class="footer">Modern UI • Auto Link Builder</div>
+</div>
+
+<script>
+function generateLink() {
+    const sd = document.getElementById("sdInput").value.trim();
+    const linkElement = document.getElementById("generatedLink");
+
+    if (!sd) {
+        linkElement.textContent = "Your link will appear here";
+        linkElement.href = "#";
+        return;
+    }
+
+    const encodedSD = encodeURIComponent(sd);
+    const link = `https://getit6.ril.com/rilitsm/ess.do?ctx=docEngine&file=incidents&query=incident.id%3D%22${encodedSD}%22&action=&title=Interaction%20${encodedSD}`;
+    
+    linkElement.textContent = link;
+    linkElement.href = link;
+}
+
+function copyLink() {
+    const link = document.getElementById("generatedLink").href;
+    navigator.clipboard.writeText(link);
+    
+    const button = document.querySelector("button");
+    button.textContent = "Copied!";
+    setTimeout(() => button.textContent = "Copy Link", 1500);
+}
+</script>
+
+</body>
+</html>
